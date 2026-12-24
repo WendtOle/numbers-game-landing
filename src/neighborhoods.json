@@ -1,0 +1,799 @@
+{
+  "sources": {
+    "neighborhoods": {
+      "source": "https://daten.berlin.de/datensaetze/alkis-berlin-ortsteile-wfs-61bd3084",
+      "license": "https://www.govdata.de/dl-de/zero-2-0"
+    },
+    "postalCodes": {
+      "attribution": "Amt für Statistik Berlin-Brandenburg 2026 / Postleitzahlen",
+      "source": "https://gdi.berlin.de/services/wfs/postleitzahlen",
+      "license": "https://creativecommons.org/licenses/by/3.0/de/"
+    }
+  },
+  "neighborhoods": {
+    "Adlershof": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12489"
+      ]
+    },
+    "Alt-Hohenschönhausen": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "13053",
+        "13055"
+      ]
+    },
+    "Alt-Treptow": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12435"
+      ]
+    },
+    "Altglienicke": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12524"
+      ]
+    },
+    "Baumschulenweg": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12437",
+        "12487"
+      ]
+    },
+    "Biesdorf": {
+      "district": "Marzahn-Hellersdorf",
+      "postalCodes": [
+        "12683"
+      ]
+    },
+    "Blankenburg": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13129"
+      ]
+    },
+    "Blankenfelde": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13159"
+      ]
+    },
+    "Bohnsdorf": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12526"
+      ]
+    },
+    "Borsigwalde": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13403",
+        "13509"
+      ]
+    },
+    "Britz": {
+      "district": "Neukölln",
+      "postalCodes": [
+        "12347",
+        "12349",
+        "12351",
+        "12359"
+      ]
+    },
+    "Buch": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13125",
+        "13127"
+      ]
+    },
+    "Buckow": {
+      "district": "Neukölln",
+      "postalCodes": [
+        "12349",
+        "12351",
+        "12353",
+        "12359"
+      ]
+    },
+    "Charlottenburg": {
+      "district": "Charlottenburg-Wilmersdorf",
+      "postalCodes": [
+        "10585",
+        "10587",
+        "10589",
+        "10623",
+        "10625",
+        "10627",
+        "10629",
+        "10707",
+        "10719",
+        "10789",
+        "14057",
+        "14059"
+      ]
+    },
+    "Charlottenburg-Nord": {
+      "district": "Charlottenburg-Wilmersdorf",
+      "postalCodes": [
+        "10589",
+        "13627",
+        "13629"
+      ]
+    },
+    "Dahlem": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "14169",
+        "14195"
+      ]
+    },
+    "Falkenberg": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "13057"
+      ]
+    },
+    "Falkenhagener Feld": {
+      "district": "Spandau",
+      "postalCodes": [
+        "13583",
+        "13589"
+      ]
+    },
+    "Fennpfuhl": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "10367",
+        "10369"
+      ]
+    },
+    "Französisch Buchholz": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13125",
+        "13127"
+      ]
+    },
+    "Friedenau": {
+      "district": "Tempelhof-Schöneberg",
+      "postalCodes": [
+        "12159",
+        "12161"
+      ]
+    },
+    "Friedrichsfelde": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "10315",
+        "10319"
+      ]
+    },
+    "Friedrichshagen": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12587"
+      ]
+    },
+    "Friedrichshain": {
+      "district": "Friedrichshain-Kreuzberg",
+      "postalCodes": [
+        "10243",
+        "10245",
+        "10247",
+        "10249"
+      ]
+    },
+    "Frohnau": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13465"
+      ]
+    },
+    "Gatow": {
+      "district": "Spandau",
+      "postalCodes": [
+        "14089"
+      ]
+    },
+    "Gesundbrunnen": {
+      "district": "Mitte",
+      "postalCodes": [
+        "13347",
+        "13355",
+        "13357",
+        "13359",
+        "13409"
+      ]
+    },
+    "Gropiusstadt": {
+      "district": "Neukölln",
+      "postalCodes": [
+        "12351",
+        "12353"
+      ]
+    },
+    "Grünau": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12527"
+      ]
+    },
+    "Grunewald": {
+      "district": "Charlottenburg-Wilmersdorf",
+      "postalCodes": [
+        "10711",
+        "14055",
+        "14193"
+      ]
+    },
+    "Hakenfelde": {
+      "district": "Spandau",
+      "postalCodes": [
+        "13585",
+        "13587",
+        "13589"
+      ]
+    },
+    "Halensee": {
+      "district": "Charlottenburg-Wilmersdorf",
+      "postalCodes": [
+        "10709",
+        "10711"
+      ]
+    },
+    "Hansaviertel": {
+      "district": "Mitte",
+      "postalCodes": [
+        "10555",
+        "10557"
+      ]
+    },
+    "Haselhorst": {
+      "district": "Spandau",
+      "postalCodes": [
+        "13599"
+      ]
+    },
+    "Heiligensee": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13503"
+      ]
+    },
+    "Heinersdorf": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13089"
+      ]
+    },
+    "Hellersdorf": {
+      "district": "Marzahn-Hellersdorf",
+      "postalCodes": [
+        "12619",
+        "12627",
+        "12629"
+      ]
+    },
+    "Hermsdorf": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13467"
+      ]
+    },
+    "Johannisthal": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12437",
+        "12487"
+      ]
+    },
+    "Karlshorst": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "10318"
+      ]
+    },
+    "Karow": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13125"
+      ]
+    },
+    "Kaulsdorf": {
+      "district": "Marzahn-Hellersdorf",
+      "postalCodes": [
+        "12621"
+      ]
+    },
+    "Kladow": {
+      "district": "Spandau",
+      "postalCodes": [
+        "14089"
+      ]
+    },
+    "Konradshöhe": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13505"
+      ]
+    },
+    "Köpenick": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12555",
+        "12557",
+        "12559",
+        "12587"
+      ]
+    },
+    "Kreuzberg": {
+      "district": "Friedrichshain-Kreuzberg",
+      "postalCodes": [
+        "10785",
+        "10961",
+        "10963",
+        "10965",
+        "10967",
+        "10969",
+        "10997",
+        "10999"
+      ]
+    },
+    "Lankwitz": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "12247",
+        "12249"
+      ]
+    },
+    "Lichtenberg": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "10315",
+        "10365",
+        "10367"
+      ]
+    },
+    "Lichtenrade": {
+      "district": "Tempelhof-Schöneberg",
+      "postalCodes": [
+        "12305",
+        "12307",
+        "12309"
+      ]
+    },
+    "Lichterfelde": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "12165",
+        "12203",
+        "12205",
+        "12207",
+        "12209",
+        "14167"
+      ]
+    },
+    "Lübars": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13469"
+      ]
+    },
+    "Mahlsdorf": {
+      "district": "Marzahn-Hellersdorf",
+      "postalCodes": [
+        "12623"
+      ]
+    },
+    "Malchow": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "13051"
+      ]
+    },
+    "Mariendorf": {
+      "district": "Tempelhof-Schöneberg",
+      "postalCodes": [
+        "12105",
+        "12107",
+        "12109",
+        "12277"
+      ]
+    },
+    "Marienfelde": {
+      "district": "Tempelhof-Schöneberg",
+      "postalCodes": [
+        "12277",
+        "12279",
+        "12307"
+      ]
+    },
+    "Märkisches Viertel": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13435",
+        "13439"
+      ]
+    },
+    "Marzahn": {
+      "district": "Marzahn-Hellersdorf",
+      "postalCodes": [
+        "12679",
+        "12681",
+        "12685",
+        "12687",
+        "12689",
+        "13057"
+      ]
+    },
+    "Mitte": {
+      "district": "Mitte",
+      "postalCodes": [
+        "10115",
+        "10117",
+        "10119",
+        "10178",
+        "10179",
+        "10435"
+      ]
+    },
+    "Moabit": {
+      "district": "Mitte",
+      "postalCodes": [
+        "10551",
+        "10553",
+        "10555",
+        "10557",
+        "10559",
+        "13353"
+      ]
+    },
+    "Müggelheim": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12559"
+      ]
+    },
+    "Neu-Hohenschönhausen": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "13051",
+        "13053",
+        "13057",
+        "13059"
+      ]
+    },
+    "Neukölln": {
+      "district": "Neukölln",
+      "postalCodes": [
+        "10965",
+        "10967",
+        "12043",
+        "12045",
+        "12047",
+        "12049",
+        "12051",
+        "12053",
+        "12055",
+        "12057",
+        "12059"
+      ]
+    },
+    "Niederschöneweide": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12439"
+      ]
+    },
+    "Niederschönhausen": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13156",
+        "13158",
+        "13187"
+      ]
+    },
+    "Nikolassee": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "14109",
+        "14129",
+        "14163"
+      ]
+    },
+    "Oberschöneweide": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12459"
+      ]
+    },
+    "Pankow": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13187",
+        "13189"
+      ]
+    },
+    "Plänterwald": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12435",
+        "12437"
+      ]
+    },
+    "Prenzlauer Berg": {
+      "district": "Pankow",
+      "postalCodes": [
+        "10119",
+        "10247",
+        "10249",
+        "10405",
+        "10407",
+        "10409",
+        "10435",
+        "10437",
+        "10439"
+      ]
+    },
+    "Rahnsdorf": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12589",
+        "15566",
+        "15569"
+      ]
+    },
+    "Reinickendorf": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13403",
+        "13405",
+        "13407",
+        "13409",
+        "13437"
+      ]
+    },
+    "Rosenthal": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13158"
+      ]
+    },
+    "Rudow": {
+      "district": "Neukölln",
+      "postalCodes": [
+        "12355",
+        "12357"
+      ]
+    },
+    "Rummelsburg": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "10317"
+      ]
+    },
+    "Schlachtensee": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "14129",
+        "14163"
+      ]
+    },
+    "Schmargendorf": {
+      "district": "Charlottenburg-Wilmersdorf",
+      "postalCodes": [
+        "14195",
+        "14197",
+        "14199"
+      ]
+    },
+    "Schmöckwitz": {
+      "district": "Treptow-Köpenick",
+      "postalCodes": [
+        "12527",
+        "15537"
+      ]
+    },
+    "Schöneberg": {
+      "district": "Tempelhof-Schöneberg",
+      "postalCodes": [
+        "10777",
+        "10779",
+        "10781",
+        "10783",
+        "10787",
+        "10789",
+        "10823",
+        "10825",
+        "10827",
+        "10829",
+        "10965",
+        "12101",
+        "12103",
+        "12105",
+        "12157",
+        "12159",
+        "12169"
+      ]
+    },
+    "Siemensstadt": {
+      "district": "Spandau",
+      "postalCodes": [
+        "13599",
+        "13629"
+      ]
+    },
+    "Spandau": {
+      "district": "Spandau",
+      "postalCodes": [
+        "13581",
+        "13583",
+        "13585",
+        "13597"
+      ]
+    },
+    "Staaken": {
+      "district": "Spandau",
+      "postalCodes": [
+        "13581",
+        "13591",
+        "13593"
+      ]
+    },
+    "Stadtrandsiedlung Malchow": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13051",
+        "13088",
+        "13129"
+      ]
+    },
+    "Steglitz": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "12157",
+        "12161",
+        "12163",
+        "12165",
+        "12167",
+        "12169",
+        "12247"
+      ]
+    },
+    "Tegel": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13405",
+        "13503",
+        "13505",
+        "13507",
+        "13509",
+        "13599",
+        "13629"
+      ]
+    },
+    "Tempelhof": {
+      "district": "Tempelhof-Schöneberg",
+      "postalCodes": [
+        "10965",
+        "12099",
+        "12101",
+        "12103",
+        "12105"
+      ]
+    },
+    "Tiergarten": {
+      "district": "Mitte",
+      "postalCodes": [
+        "10557",
+        "10623",
+        "10785",
+        "10787"
+      ]
+    },
+    "Waidmannslust": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13469"
+      ]
+    },
+    "Wannsee": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "14109"
+      ]
+    },
+    "Wartenberg": {
+      "district": "Lichtenberg",
+      "postalCodes": [
+        "13051",
+        "13059"
+      ]
+    },
+    "Wedding": {
+      "district": "Mitte",
+      "postalCodes": [
+        "13347",
+        "13349",
+        "13351",
+        "13353",
+        "13405",
+        "13407"
+      ]
+    },
+    "Weißensee": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13086",
+        "13088"
+      ]
+    },
+    "Westend": {
+      "district": "Charlottenburg-Wilmersdorf",
+      "postalCodes": [
+        "13597",
+        "14050",
+        "14052",
+        "14053",
+        "14055",
+        "14057",
+        "14059"
+      ]
+    },
+    "Wilhelmsruh": {
+      "district": "Pankow",
+      "postalCodes": [
+        "13158"
+      ]
+    },
+    "Wilhelmstadt": {
+      "district": "Spandau",
+      "postalCodes": [
+        "13581",
+        "13593",
+        "13595",
+        "13597"
+      ]
+    },
+    "Wilmersdorf": {
+      "district": "Charlottenburg-Wilmersdorf",
+      "postalCodes": [
+        "10707",
+        "10709",
+        "10713",
+        "10715",
+        "10717",
+        "10719",
+        "10777",
+        "10779",
+        "10789",
+        "10825",
+        "14197",
+        "14199"
+      ]
+    },
+    "Wittenau": {
+      "district": "Reinickendorf",
+      "postalCodes": [
+        "13403",
+        "13435",
+        "13437",
+        "13469"
+      ]
+    },
+    "Zehlendorf": {
+      "district": "Steglitz-Zehlendorf",
+      "postalCodes": [
+        "14129",
+        "14163",
+        "14165",
+        "14167",
+        "14169"
+      ]
+    }
+  }
+}

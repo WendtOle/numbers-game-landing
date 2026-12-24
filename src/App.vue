@@ -1,12 +1,22 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import NeighborhoodPicker from "./components/NeighborhoodPicker.vue";
 import StepSlider from "./components/StepSlider.vue";
-import { countMatching, days, priceRange, sizeRange, totalFlats } from "./flats.ts";
+import {
+  countMatching,
+  days,
+  districts,
+  neighborhoodNames,
+  postalCodesOf,
+  priceRange,
+  sizeRange,
+  totalFlats,
+} from "./flats.ts";
 
 // The fine steps must match PRICE_STEP and SIZE_STEP in scripts/preprocess.ts.
 const PRICE_STEPS = { fine: 50, coarseFrom: 1400, coarse: 200 };
 const SIZE_STEPS = { fine: 5, coarseFrom: 90, coarse: 10 };
-const STEP_COUNT = 3;
+const STEP_COUNT = 4;
 
 const priceValues = sliderValues(priceRange, PRICE_STEPS);
 const sizeValues = sliderValues(sizeRange, SIZE_STEPS);
@@ -14,8 +24,18 @@ const sizeValues = sliderValues(sizeRange, SIZE_STEPS);
 const step = ref(1);
 const maxPrice = ref(nearest(priceValues, 1000));
 const minSize = ref(nearest(sizeValues, 50));
+const selectedNeighborhoods = ref(new Set(neighborhoodNames));
 
-const matching = computed(() => countMatching(maxPrice.value, minSize.value));
+const matching = computed(() =>
+  countMatching(maxPrice.value, minSize.value, postalCodesOf(selectedNeighborhoods.value)),
+);
+const regionLabel = computed(() => {
+  const count = selectedNeighborhoods.value.size;
+  if (count === neighborhoodNames.length) return "all neighborhoods";
+  if (count === 1) return [...selectedNeighborhoods.value][0];
+  return `${count} neighborhoods`;
+});
+const canContinue = computed(() => step.value !== 3 || selectedNeighborhoods.value.size > 0);
 const perWeek = computed(() => (days > 0 ? (matching.value / days) * 7 : 0));
 
 const format = new Intl.NumberFormat("de-DE");
@@ -43,14 +63,17 @@ function nearest(values: number[], target: number): number {
 function restart(): void {
   step.value = 1;
 }
+
+// The neighborhood list is long, so start every step at the top.
+watch(step, () => window.scrollTo({ top: 0 }));
 </script>
 
 <template>
   <div
     class="min-h-dvh bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-50"
-    style="padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"
+    style="padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)"
   >
-    <div class="mx-auto flex min-h-dvh max-w-md flex-col px-4 py-6">
+    <div class="mx-auto flex min-h-dvh max-w-md flex-col px-4 pt-6">
       <header class="flex items-center justify-between">
         <span class="text-sm font-medium text-slate-500">Step {{ step }} of {{ STEP_COUNT }}</span>
         <div class="flex gap-1.5" aria-hidden="true">
@@ -80,9 +103,16 @@ function restart(): void {
           :values="sizeValues"
         />
 
+        <NeighborhoodPicker
+          v-else-if="step === 3"
+          v-model="selectedNeighborhoods"
+          question="Where do you want to live?"
+          :districts="districts"
+        />
+
         <section v-else class="flex flex-1 flex-col justify-center gap-6 text-center">
           <p class="text-lg text-slate-500">
-            Up to {{ format.format(maxPrice) }} € with at least {{ format.format(minSize) }} m²
+            Up to {{ format.format(maxPrice) }} € with at least {{ format.format(minSize) }} m² in {{ regionLabel }}
           </p>
           <p class="text-8xl font-bold tabular-nums tracking-tight text-emerald-600">
             {{ format.format(matching) }}
@@ -97,7 +127,7 @@ function restart(): void {
         </section>
       </main>
 
-      <footer class="flex gap-3">
+      <footer class="sticky bottom-0 -mx-4 flex gap-3 bg-white px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] dark:bg-slate-900">
         <button
           v-if="step > 1"
           type="button"
@@ -109,7 +139,8 @@ function restart(): void {
         <button
           v-if="step < STEP_COUNT"
           type="button"
-          class="h-14 flex-[2] rounded-2xl bg-emerald-600 text-lg font-semibold text-white active:bg-emerald-700"
+          class="h-14 flex-[2] rounded-2xl bg-emerald-600 text-lg font-semibold text-white active:bg-emerald-700 disabled:opacity-40"
+          :disabled="!canContinue"
           @click="step++"
         >
           Next

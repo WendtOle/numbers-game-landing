@@ -8,3 +8,8 @@ export interface Output {
   days: number;
   "postal-codes": Counts;
 }
+
+// Shape of the "neighborhoods" object in src/neighborhoods.json:
+// neighborhood name -> district and the postal codes overlapping it
+// (at least 5% of a postal code's area lies inside the neighborhood).
+export type Neighborhoods = Record<string, { district: string; postalCodes: string[] }>;

@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { Counts, Output } from "../src/types.ts";
 import { type Flat, parseDecimal, plzOf, validateInput } from "./validateInput.ts";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -10,15 +11,6 @@ const PRICE_STEP = 50;
 const SIZE_STEP = 5;
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
-
-// plz -> price -> size -> number of flats
-type Counts = Record<string, Record<string, Record<string, number>>>;
-
-interface Output {
-  // Number of days between the earliest and latest timeStamp.
-  days: number;
-  "postal-codes": Counts;
-}
 
 function quantize(value: number, step: number): number {
   return Math.round(value / step) * step;

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+:root {
+  /* Lets native controls like the range slider follow dark mode. */
+  color-scheme: light dark;
+}

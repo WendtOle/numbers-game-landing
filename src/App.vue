@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import NeighborhoodPicker from "./components/NeighborhoodPicker.vue";
+import RegionMap from "./components/RegionMap.vue";
 import StepSlider from "./components/StepSlider.vue";
 import {
   countMatching,
   days,
-  districts,
-  neighborhoodNames,
+  neighborhoodCount,
   postalCodesOf,
   priceRange,
   sizeRange,
@@ -24,14 +23,14 @@ const sizeValues = sliderValues(sizeRange, SIZE_STEPS);
 const step = ref(1);
 const maxPrice = ref(nearest(priceValues, 1000));
 const minSize = ref(nearest(sizeValues, 50));
-const selectedNeighborhoods = ref(new Set(neighborhoodNames));
+const selectedNeighborhoods = ref(new Set<string>());
 
 const matching = computed(() =>
   countMatching(maxPrice.value, minSize.value, postalCodesOf(selectedNeighborhoods.value)),
 );
 const regionLabel = computed(() => {
   const count = selectedNeighborhoods.value.size;
-  if (count === neighborhoodNames.length) return "all neighborhoods";
+  if (count === neighborhoodCount) return "all neighborhoods";
   if (count === 1) return [...selectedNeighborhoods.value][0];
   return `${count} neighborhoods`;
 });
@@ -103,12 +102,7 @@ watch(step, () => window.scrollTo({ top: 0 }));
           :values="sizeValues"
         />
 
-        <NeighborhoodPicker
-          v-else-if="step === 3"
-          v-model="selectedNeighborhoods"
-          question="Where do you want to live?"
-          :districts="districts"
-        />
+        <RegionMap v-else-if="step === 3" v-model="selectedNeighborhoods" question="Where do you want to live?" />
 
         <section v-else class="flex flex-1 flex-col justify-center gap-6 text-center">
           <p class="text-lg text-slate-500">

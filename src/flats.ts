@@ -12,16 +12,6 @@ interface Bucket {
   count: number;
 }
 
-export interface Neighborhood {
-  name: string;
-  postalCodes: string[];
-}
-
-export interface District {
-  name: string;
-  neighborhoods: Neighborhood[];
-}
-
 // Flatten plz -> price -> size -> count.
 const buckets: Bucket[] = Object.entries(data["postal-codes"]).flatMap(([plz, byPrice]) =>
   Object.entries(byPrice).flatMap(([price, bySize]) =>
@@ -42,23 +32,7 @@ export const sizeRange = {
   max: Math.max(...buckets.map((bucket) => bucket.size)),
 };
 
-// Districts and their neighborhoods, both sorted by name.
-export const districts: District[] = Object.entries(
-  Object.entries(neighborhoods).reduce<Record<string, Neighborhood[]>>(
-    (byDistrict, [name, { district, postalCodes }]) => {
-      (byDistrict[district] ??= []).push({ name, postalCodes });
-      return byDistrict;
-    },
-    {},
-  ),
-)
-  .map(([name, neighborhoods]) => ({
-    name,
-    neighborhoods: neighborhoods.sort((a, b) => a.name.localeCompare(b.name, "de")),
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name, "de"));
-
-export const neighborhoodNames = districts.flatMap((district) => district.neighborhoods.map(({ name }) => name));
+export const neighborhoodCount = Object.keys(neighborhoods).length;
 
 export function postalCodesOf(names: Iterable<string>): Set<string> {
   return new Set([...names].flatMap((name) => neighborhoods[name]?.postalCodes ?? []));

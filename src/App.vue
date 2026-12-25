@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import BerlinMap from "./components/BerlinMap.vue";
 import RegionMap from "./components/RegionMap.vue";
 import StepSlider from "./components/StepSlider.vue";
 import {
@@ -9,13 +10,36 @@ import {
   postalCodesOf,
   priceRange,
   sizeRange,
-  totalFlats,
 } from "./flats.ts";
 
 // The fine steps must match PRICE_STEP and SIZE_STEP in scripts/preprocess.ts.
 const PRICE_STEPS = { fine: 50, coarseFrom: 1400, coarse: 200 };
 const SIZE_STEPS = { fine: 5, coarseFrom: 90, coarse: 10 };
 const STEP_COUNT = 4;
+
+const RATINGS = {
+  low: {
+    emoji: "😕",
+    title: "Slim chances",
+    text: "Less than one matching flat a day. A higher budget, a smaller minimum size or more neighborhoods would widen your search.",
+    number: "text-rose-600 dark:text-rose-400",
+    card: "bg-rose-50 text-rose-900 dark:bg-rose-950 dark:text-rose-100",
+  },
+  medium: {
+    emoji: "🙂",
+    title: "Good prospects",
+    text: "One to three matching flats a day. Keep an eye out and apply quickly.",
+    number: "text-amber-500 dark:text-amber-400",
+    card: "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-100",
+  },
+  high: {
+    emoji: "😄",
+    title: "Excellent chances",
+    text: "More than three matching flats a day. Your new home is within reach.",
+    number: "text-emerald-600 dark:text-emerald-400",
+    card: "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100",
+  },
+};
 
 const priceValues = sliderValues(priceRange, PRICE_STEPS);
 const sizeValues = sliderValues(sizeRange, SIZE_STEPS);
@@ -35,10 +59,17 @@ const regionLabel = computed(() => {
   return `${count} neighborhoods`;
 });
 const canContinue = computed(() => step.value !== 3 || selectedNeighborhoods.value.size > 0);
-const perWeek = computed(() => (days > 0 ? (matching.value / days) * 7 : 0));
+// Rounded to the one decimal place shown, so the rating always matches the number on screen.
+const perDay = computed(() => (days > 0 ? Math.round((matching.value / days) * 10) / 10 : 0));
+const perWeek = computed(() => (days > 0 ? Math.round((matching.value / days) * 7) : 0));
+const rating = computed(() => {
+  if (perDay.value < 1) return RATINGS.low;
+  if (perDay.value <= 3) return RATINGS.medium;
+  return RATINGS.high;
+});
 
 const format = new Intl.NumberFormat("de-DE");
-const formatOneDecimal = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
+const formatOneDecimal = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 // Values from min to max: fine steps below coarseFrom, coarse steps from there on.
 // max is always the last value, so every flat stays selectable.
@@ -104,20 +135,27 @@ watch(step, () => window.scrollTo({ top: 0 }));
 
         <RegionMap v-else-if="step === 3" v-model="selectedNeighborhoods" question="Where do you want to live?" />
 
-        <section v-else class="flex flex-1 flex-col justify-center gap-6 text-center">
-          <p class="text-lg text-slate-500">
+        <section v-else class="flex flex-1 flex-col gap-5 pt-6 text-center">
+          <div class="mx-auto w-3/4">
+            <BerlinMap readonly :selected="selectedNeighborhoods" />
+          </div>
+          <p class="text-slate-500">
             Up to {{ format.format(maxPrice) }} € with at least {{ format.format(minSize) }} m² in {{ regionLabel }}
           </p>
-          <p class="text-8xl font-bold tabular-nums tracking-tight text-emerald-600">
-            {{ format.format(matching) }}
-          </p>
-          <p class="text-xl font-medium">
-            {{ matching === 1 ? "matching flat" : "matching flats" }} in the last {{ format.format(days) }} days
-          </p>
-          <p class="text-slate-500">
-            That's about {{ formatOneDecimal.format(perWeek) }} per week, out of {{ format.format(totalFlats) }} flats
-            in total.
-          </p>
+          <div>
+            <p class="text-7xl font-bold tabular-nums tracking-tight" :class="rating.number">
+              {{ formatOneDecimal.format(perDay) }}
+            </p>
+            <p class="mt-1 text-xl font-medium">matching flats per day</p>
+            <p class="mt-1 text-slate-500">about {{ format.format(perWeek) }} per week</p>
+          </div>
+          <div class="mt-auto mb-3 flex items-center gap-4 rounded-2xl p-4 text-left" :class="rating.card">
+            <span class="text-4xl" aria-hidden="true">{{ rating.emoji }}</span>
+            <div>
+              <p class="font-semibold">{{ rating.title }}</p>
+              <p class="text-sm">{{ rating.text }}</p>
+            </div>
+          </div>
         </section>
       </main>
 

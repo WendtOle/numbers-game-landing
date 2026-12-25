@@ -20,7 +20,6 @@ const buckets: Bucket[] = Object.entries(data["postal-codes"]).flatMap(([plz, by
 );
 
 export const days = data.days;
-export const totalFlats = buckets.reduce((sum, bucket) => sum + bucket.count, 0);
 
 export const priceRange = {
   min: Math.min(...buckets.map((bucket) => bucket.price)),

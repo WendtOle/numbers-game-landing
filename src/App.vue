@@ -2,6 +2,7 @@
 import { computed, ref, watch } from "vue";
 import BerlinMap from "./components/BerlinMap.vue";
 import RegionMap from "./components/RegionMap.vue";
+import SearchSheet from "./components/SearchSheet.vue";
 import StepSlider from "./components/StepSlider.vue";
 import {
   countMatching,
@@ -90,11 +91,9 @@ function nearest(values: number[], target: number): number {
   return values.reduce((best, value) => (Math.abs(value - target) < Math.abs(best - target) ? value : best));
 }
 
-function restart(): void {
-  step.value = 1;
-}
+const sheetOpen = ref(false);
 
-// The neighborhood list is long, so start every step at the top.
+// Steps can be taller than the screen, so start every step at the top.
 watch(step, () => window.scrollTo({ top: 0 }));
 </script>
 
@@ -181,11 +180,19 @@ watch(step, () => window.scrollTo({ top: 0 }));
           v-else
           type="button"
           class="h-14 flex-[2] rounded-2xl bg-emerald-600 text-lg font-semibold text-white active:bg-emerald-700"
-          @click="restart"
+          @click="sheetOpen = true"
         >
-          Start over
+          Share search
         </button>
       </footer>
+
+      <SearchSheet
+        :open="sheetOpen"
+        :max-price="maxPrice"
+        :min-size="minSize"
+        :neighborhoods="selectedNeighborhoods"
+        @close="sheetOpen = false"
+      />
     </div>
   </div>
 </template>

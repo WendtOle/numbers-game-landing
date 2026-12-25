@@ -33,8 +33,12 @@ export const sizeRange = {
 
 export const neighborhoodCount = Object.keys(neighborhoods).length;
 
+function neighborhoodPostalCodes(name: string): string[] {
+  return neighborhoods[name]?.postalCodes ?? [];
+}
+
 export function postalCodesOf(names: Iterable<string>): Set<string> {
-  return new Set([...names].flatMap((name) => neighborhoods[name]?.postalCodes ?? []));
+  return new Set([...names].flatMap(neighborhoodPostalCodes));
 }
 
 // A flat matches when its plz is one of postalCodes. Postal codes can overlap several

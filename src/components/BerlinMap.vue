@@ -59,8 +59,8 @@ function neighborhoodFill(name: string, district: MapData["districts"][number]):
 }
 
 const ariaLabel = computed(() => {
-  if (props.readonly) return `Map of the ${props.selected.size} selected neighborhoods`;
-  return focused.value ? `Neighborhoods of ${focused.value.name}` : "Districts of Berlin";
+  if (props.readonly) return `Karte der ${props.selected.size} ausgewählten Ortsteile`;
+  return focused.value ? `Ortsteile von ${focused.value.name}` : "Bezirke von Berlin";
 });
 </script>
 
@@ -105,7 +105,7 @@ const ariaLabel = computed(() => {
           class="fill-transparent stroke-slate-500 stroke-2 [pointer-events:fill]"
           :class="readonly || focused === district ? 'pointer-events-none' : 'cursor-pointer outline-none'"
           :role="readonly || focused === district ? undefined : 'button'"
-          :aria-label="readonly || focused === district ? undefined : `${district.name}, ${selectedIn(district)} selected`"
+          :aria-label="readonly || focused === district ? undefined : `${district.name}, ${selectedIn(district)} ausgewählt`"
           :tabindex="readonly || focused === district ? undefined : 0"
           @click="emit('focus', district.name)"
           @keydown.enter.space.prevent="emit('focus', district.name)"

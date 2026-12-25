@@ -4,7 +4,7 @@ import BottomSheet from "./components/BottomSheet.vue";
 import ChancesFlow from "./components/ChancesFlow.vue";
 import DotField from "./components/DotField.vue";
 
-const NOTES = ["🏢 State-owned flats only", "⚡ Apply fast"];
+const NOTES = ["🏢 Nur landeseigene Wohnungen", "⚡ Schnell bewerben"];
 
 const flowOpen = ref(false);
 </script>
@@ -14,23 +14,23 @@ const flowOpen = ref(false);
     class="min-h-dvh bg-slate-50 text-slate-900"
     style="padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"
   >
-    <div class="mx-auto flex min-h-dvh max-w-md flex-col gap-8 px-5 py-8">
+    <div class="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 py-6 [@media(min-height:740px)]:gap-8 [@media(min-height:740px)]:py-8">
       <header class="flex flex-col gap-3">
         <p class="text-sm font-semibold tracking-widest text-emerald-700 uppercase">
-          Renting in Berlin
+          Mieten in Berlin
         </p>
         <h1 class="text-5xl leading-none font-black tracking-tight [@media(min-height:740px)]:text-6xl">
           It's a numbers game.
         </h1>
         <p class="text-lg text-slate-600">
-          Apply often enough and luck finds you – first a viewing, then the flat.
+          Bewirb dich oft genug – erst kommt die Besichtigung, dann die Wohnung.
         </p>
       </header>
 
       <DotField class="flex-1 justify-center" />
 
       <div class="flex flex-col gap-4">
-        <ul class="flex flex-wrap justify-center gap-2" aria-label="Good to know">
+        <ul class="flex flex-wrap justify-center gap-2" aria-label="Gut zu wissen">
           <li
             v-for="note in NOTES"
             :key="note"
@@ -44,7 +44,7 @@ const flowOpen = ref(false);
           class="h-14 w-full rounded-2xl bg-emerald-600 text-lg font-bold text-white shadow-lg shadow-emerald-600/20 active:bg-emerald-700"
           @click="flowOpen = true"
         >
-          Check your chances →
+          Chancen prüfen →
         </button>
       </div>
     </div>

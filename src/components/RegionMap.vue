@@ -62,17 +62,17 @@ const selectedNames = computed(() => [...selected.value].sort((a, b) => a.locale
           class="shrink-0 text-sm font-medium text-emerald-600 active:text-emerald-700"
           @click="toggleFocusedDistrict"
         >
-          {{ allInFocusedSelected ? "Deselect all" : "Select all" }}
+          {{ allInFocusedSelected ? "Alle abwählen" : "Alle auswählen" }}
         </button>
       </template>
-      <span v-else class="text-sm text-slate-500">Tap a district to choose its neighborhoods.</span>
+      <span v-else class="text-sm text-slate-500">Tippe auf einen Bezirk, um seine Ortsteile auszuwählen.</span>
     </div>
 
     <BerlinMap :selected="selected" :focused="focusedName" @focus="focusedName = $event" @toggle="toggle" />
 
     <div class="flex items-center justify-between gap-3">
       <span class="text-sm text-slate-500">
-        {{ selected.size === 0 ? "No neighborhood selected yet" : `${selected.size} selected` }}
+        {{ selected.size === 0 ? "Noch kein Ortsteil ausgewählt" : `${selected.size} ausgewählt` }}
       </span>
       <button
         v-if="selected.size > 0"
@@ -80,7 +80,7 @@ const selectedNames = computed(() => [...selected.value].sort((a, b) => a.locale
         class="text-sm font-medium text-emerald-600 active:text-emerald-700"
         @click="selected = new Set()"
       >
-        Clear
+        Alle entfernen
       </button>
     </div>
     <ul v-if="selected.size > 0" class="flex flex-wrap gap-2">
@@ -88,7 +88,7 @@ const selectedNames = computed(() => [...selected.value].sort((a, b) => a.locale
         <button
           type="button"
           class="h-8 rounded-full bg-emerald-50 px-3 text-sm font-medium text-emerald-800 active:bg-emerald-100"
-          :aria-label="`Remove ${name}`"
+          :aria-label="`${name} entfernen`"
           @click="toggle(name)"
         >
           {{ name }} ×

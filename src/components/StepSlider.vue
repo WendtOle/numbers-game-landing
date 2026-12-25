@@ -42,7 +42,7 @@ function stepTo(direction: 1 | -1): number {
         type="button"
         class="size-14 shrink-0 rounded-full bg-slate-100 text-2xl font-medium text-slate-700 active:bg-slate-200 disabled:opacity-40"
         :disabled="index <= 0"
-        :aria-label="`Decrease by ${stepTo(-1)} ${unit}`"
+        :aria-label="`Um ${stepTo(-1)} ${unit} verringern`"
         @click="nudge(-1)"
       >
         −
@@ -54,7 +54,7 @@ function stepTo(direction: 1 | -1): number {
         type="button"
         class="size-14 shrink-0 rounded-full bg-slate-100 text-2xl font-medium text-slate-700 active:bg-slate-200 disabled:opacity-40"
         :disabled="index >= lastIndex"
-        :aria-label="`Increase by ${stepTo(1)} ${unit}`"
+        :aria-label="`Um ${stepTo(1)} ${unit} erhöhen`"
         @click="nudge(1)"
       >
         +

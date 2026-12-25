@@ -38,13 +38,13 @@ const isValid = computed(() => [price.value, size.value, rooms.value].every((val
 
 const shareText = computed(() =>
   [
-    "Flat search in Berlin",
+    "Wohnungssuche in Berlin",
     "",
-    `Max. price: ${format.format(price.value)} €`,
-    `Min. size: ${format.format(size.value)} m²`,
-    `Min. rooms: ${format.format(rooms.value)}`,
+    `Max. Miete: ${format.format(price.value)} €`,
+    `Min. Größe: ${format.format(size.value)} m²`,
+    `Min. Zimmer: ${format.format(rooms.value)}`,
     "",
-    "Neighborhoods:",
+    "Ortsteile:",
     neighborhoodNames.value.join(", "),
     [...postalCodesOf(neighborhoodNames.value)].sort().join(", "),
   ].join("\n"),
@@ -53,9 +53,9 @@ const shareText = computed(() =>
 async function copyToClipboard(): Promise<void> {
   try {
     await navigator.clipboard.writeText(shareText.value);
-    status.value = "Copied to the clipboard.";
+    status.value = "In die Zwischenablage kopiert.";
   } catch {
-    status.value = "Sharing isn't available in this browser.";
+    status.value = "Teilen ist in diesem Browser nicht möglich.";
   }
 }
 
@@ -96,11 +96,11 @@ watch(
   <BottomSheet :open="open" labelledby="search-sheet-title" @close="emit('close')">
     <div class="px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div class="mb-5 flex items-center justify-between">
-        <h2 id="search-sheet-title" class="text-xl font-semibold">Your search</h2>
+        <h2 id="search-sheet-title" class="text-xl font-semibold">Deine Suche</h2>
         <button
           type="button"
           class="size-9 rounded-full bg-slate-100 text-lg text-slate-700 active:bg-slate-200"
-          aria-label="Close"
+          aria-label="Schließen"
           @click="emit('close')"
         >
           ×
@@ -109,7 +109,7 @@ watch(
 
       <form class="flex flex-col gap-4" @submit.prevent="share">
         <label class="flex flex-col gap-1.5">
-          <span class="text-sm font-medium text-slate-500">Max. price</span>
+          <span class="text-sm font-medium text-slate-500">Max. Miete</span>
           <span class="relative">
             <input
               v-model.number="price"
@@ -126,7 +126,7 @@ watch(
 
         <div class="grid grid-cols-2 gap-3">
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-slate-500">Min. size</span>
+            <span class="text-sm font-medium text-slate-500">Min. Größe</span>
             <span class="relative">
               <input
                 v-model.number="size"
@@ -141,7 +141,7 @@ watch(
             </span>
           </label>
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-slate-500">Min. rooms</span>
+            <span class="text-sm font-medium text-slate-500">Min. Zimmer</span>
             <input
               v-model.number="rooms"
               type="number"
@@ -156,7 +156,7 @@ watch(
 
         <div class="flex flex-col gap-1.5">
           <span id="search-sheet-region" class="text-sm font-medium text-slate-500">
-            Neighborhoods <span class="font-normal">· from your map selection</span>
+            Ortsteile <span class="font-normal">· aus deiner Kartenauswahl</span>
           </span>
           <p
             class="rounded-xl bg-slate-50 px-4 py-3 text-slate-700"
@@ -171,7 +171,7 @@ watch(
           class="mt-2 h-14 rounded-2xl bg-emerald-600 text-lg font-semibold text-white active:bg-emerald-700 disabled:opacity-40"
           :disabled="!isValid"
         >
-          Share
+          Teilen
         </button>
         <p class="min-h-5 text-center text-sm text-slate-500" role="status">{{ status }}</p>
       </form>

@@ -21,10 +21,10 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
         :style="{ '--index': index }"
       />
     </div>
-    <figcaption class="flex justify-center gap-4 text-sm text-slate-500">
-      <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-application)" />Applications</span>
-      <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-viewing)" />Viewings</span>
-      <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-flat)" />Your flat</span>
+    <figcaption class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm whitespace-nowrap text-slate-500">
+      <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-application)" />Bewerbungen</span>
+      <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-viewing)" />Besichtigungen</span>
+      <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-flat)" />Deine Wohnung</span>
     </figcaption>
   </figure>
 </template>

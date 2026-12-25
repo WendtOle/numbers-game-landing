@@ -11,7 +11,7 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
 </script>
 
 <template>
-  <figure class="dot-field flex flex-col gap-4">
+  <figure class="dot-field flex flex-col gap-4 [@media(max-height:600px)]:gap-3">
     <div class="grid grid-cols-10 justify-items-center gap-y-3 [@media(max-height:600px)]:gap-y-2" aria-hidden="true">
       <span
         v-for="(_, index) in DOT_COUNT"

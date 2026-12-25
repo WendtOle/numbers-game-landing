@@ -43,7 +43,7 @@ const selectedNames = computed(() => [...selected.value].sort((a, b) => a.locale
 
 <template>
   <section class="flex flex-1 flex-col gap-4 pt-6">
-    <h1 class="text-2xl font-semibold leading-tight text-slate-900 dark:text-slate-50">
+    <h1 class="text-2xl font-semibold leading-tight text-slate-900">
       {{ question }}
     </h1>
 
@@ -51,7 +51,7 @@ const selectedNames = computed(() => [...selected.value].sort((a, b) => a.locale
       <template v-if="focused">
         <button
           type="button"
-          class="h-9 shrink-0 rounded-full bg-slate-100 px-4 text-sm font-medium text-slate-700 active:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:active:bg-slate-700"
+          class="h-9 shrink-0 rounded-full bg-slate-100 px-4 text-sm font-medium text-slate-700 active:bg-slate-200"
           @click="focusedName = undefined"
         >
           ‹ Berlin
@@ -87,7 +87,7 @@ const selectedNames = computed(() => [...selected.value].sort((a, b) => a.locale
       <li v-for="name in selectedNames" :key="name">
         <button
           type="button"
-          class="h-8 rounded-full bg-emerald-50 px-3 text-sm font-medium text-emerald-800 active:bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-200"
+          class="h-8 rounded-full bg-emerald-50 px-3 text-sm font-medium text-emerald-800 active:bg-emerald-100"
           :aria-label="`Remove ${name}`"
           @click="toggle(name)"
         >

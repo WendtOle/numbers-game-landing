@@ -53,9 +53,9 @@ function selectedIn(district: MapData["districts"][number]): number {
 }
 
 function neighborhoodFill(name: string, district: MapData["districts"][number]): string {
-  if (!props.selected.has(name)) return "fill-slate-200 dark:fill-slate-700";
+  if (!props.selected.has(name)) return "fill-slate-200";
   // Softer green under the district names; full green where there are none or the user is choosing.
-  return props.readonly || focused.value === district ? "fill-emerald-500" : "fill-emerald-300 dark:fill-emerald-800";
+  return props.readonly || focused.value === district ? "fill-emerald-500" : "fill-emerald-300";
 }
 
 const ariaLabel = computed(() => {
@@ -67,7 +67,7 @@ const ariaLabel = computed(() => {
 <template>
   <svg
     :viewBox="`0 0 ${map.width} ${map.height}`"
-    class="w-full touch-manipulation overflow-hidden rounded-2xl bg-slate-50 select-none dark:bg-slate-800/50"
+    class="w-full touch-manipulation overflow-hidden rounded-2xl bg-slate-50 select-none"
     :class="readonly ? 'pointer-events-none' : ''"
     :role="readonly ? 'img' : 'group'"
     :aria-label="ariaLabel"
@@ -86,7 +86,7 @@ const ariaLabel = computed(() => {
           :key="neighborhood.name"
           :d="neighborhood.path"
           vector-effect="non-scaling-stroke"
-          class="stroke-white stroke-1 transition-colors [pointer-events:fill] dark:stroke-slate-900"
+          class="stroke-white stroke-1 transition-colors [pointer-events:fill]"
           :class="[
             neighborhoodFill(neighborhood.name, district),
             focused === district ? 'cursor-pointer outline-none' : 'pointer-events-none',
@@ -102,7 +102,7 @@ const ariaLabel = computed(() => {
         <path
           :d="district.path"
           vector-effect="non-scaling-stroke"
-          class="fill-transparent stroke-slate-500 stroke-2 [pointer-events:fill] dark:stroke-slate-400"
+          class="fill-transparent stroke-slate-500 stroke-2 [pointer-events:fill]"
           :class="readonly || focused === district ? 'pointer-events-none' : 'cursor-pointer outline-none'"
           :role="readonly || focused === district ? undefined : 'button'"
           :aria-label="readonly || focused === district ? undefined : `${district.name}, ${selectedIn(district)} selected`"
@@ -130,7 +130,7 @@ const ariaLabel = computed(() => {
           text-anchor="middle"
           paint-order="stroke"
           stroke-linejoin="round"
-          class="fill-slate-700 stroke-white stroke-[6px] font-semibold dark:fill-slate-200 dark:stroke-slate-900"
+          class="fill-slate-700 stroke-white stroke-[6px] font-semibold"
           :font-size="DISTRICT_LABEL_SIZE"
           :style="labelStyle(district.label)"
         >
@@ -159,7 +159,7 @@ const ariaLabel = computed(() => {
           dominant-baseline="middle"
           paint-order="stroke"
           stroke-linejoin="round"
-          class="fill-slate-900 stroke-white stroke-[6px] font-medium dark:fill-slate-50 dark:stroke-slate-900"
+          class="fill-slate-900 stroke-white stroke-[6px] font-medium"
           :font-size="LABEL_SIZE"
           :style="labelStyle(neighborhood.label)"
         >

@@ -30,22 +30,22 @@ const RATINGS = {
     emoji: "😕",
     title: "Slim chances",
     text: "Less than one matching flat a day. A higher budget, a smaller minimum size or more neighborhoods would widen your search.",
-    number: "text-rose-600 dark:text-rose-400",
-    card: "bg-rose-50 text-rose-900 dark:bg-rose-950 dark:text-rose-100",
+    number: "text-rose-600",
+    card: "bg-rose-50 text-rose-900",
   },
   medium: {
     emoji: "🙂",
     title: "Good prospects",
     text: "One to three matching flats a day. Keep an eye out and apply quickly.",
-    number: "text-amber-500 dark:text-amber-400",
-    card: "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-100",
+    number: "text-amber-500",
+    card: "bg-amber-50 text-amber-900",
   },
   high: {
     emoji: "😄",
     title: "Excellent chances",
     text: "More than three matching flats a day. Your new home is within reach.",
-    number: "text-emerald-600 dark:text-emerald-400",
-    card: "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100",
+    number: "text-emerald-600",
+    card: "bg-emerald-50 text-emerald-900",
   },
 };
 
@@ -115,12 +115,12 @@ watch(step, () => scroller.value?.scrollTo({ top: 0 }));
           v-for="n in STEP_COUNT"
           :key="n"
           class="h-1.5 w-8 rounded-full transition-colors"
-          :class="n <= step ? 'bg-emerald-600' : 'bg-slate-200 dark:bg-slate-700'"
+          :class="n <= step ? 'bg-emerald-600' : 'bg-slate-200'"
         />
       </div>
       <button
         type="button"
-        class="size-9 shrink-0 rounded-full bg-slate-100 text-lg text-slate-700 active:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:active:bg-slate-700"
+        class="size-9 shrink-0 rounded-full bg-slate-100 text-lg text-slate-700 active:bg-slate-200"
         aria-label="Close"
         @click="emit('close')"
       >
@@ -175,7 +175,7 @@ watch(step, () => scroller.value?.scrollTo({ top: 0 }));
       <button
         v-if="step > 1"
         type="button"
-        class="h-14 flex-1 rounded-2xl bg-slate-100 text-lg font-semibold text-slate-700 active:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:active:bg-slate-700"
+        class="h-14 flex-1 rounded-2xl bg-slate-100 text-lg font-semibold text-slate-700 active:bg-slate-200"
         @click="step--"
       >
         Back

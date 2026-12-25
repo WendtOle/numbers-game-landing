@@ -73,18 +73,18 @@ onUnmounted(() => {
       <div
         v-show="open"
         ref="panel"
-        class="fixed inset-x-0 bottom-0 z-10 mx-auto flex max-w-md flex-col rounded-t-3xl bg-white text-slate-900 shadow-2xl outline-none dark:text-slate-50"
+        class="fixed inset-x-0 bottom-0 z-10 mx-auto flex max-w-md flex-col rounded-t-3xl bg-white text-slate-900 shadow-2xl outline-none"
         :class="
           full
-            ? 'top-[max(0.75rem,env(safe-area-inset-top))] dark:bg-slate-900'
-            : 'max-h-[90dvh] overflow-y-auto dark:bg-slate-800'
+            ? 'top-[max(0.75rem,env(safe-area-inset-top))]'
+            : 'max-h-[90dvh] overflow-y-auto'
         "
         role="dialog"
         aria-modal="true"
         :aria-labelledby="labelledby"
         tabindex="-1"
       >
-        <div class="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" aria-hidden="true" />
+        <div class="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
         <slot />
       </div>
     </Transition>

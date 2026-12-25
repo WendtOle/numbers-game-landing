@@ -21,7 +21,7 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
         :style="{ '--index': index }"
       />
     </div>
-    <figcaption class="flex justify-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+    <figcaption class="flex justify-center gap-4 text-sm text-slate-500">
       <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-application)" />Applications</span>
       <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-viewing)" />Viewings</span>
       <span class="flex items-center gap-1.5"><span class="legend size-2 rounded-full bg-(--dot-flat)" />Your flat</span>
@@ -35,14 +35,6 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
   --dot-application: var(--color-slate-300);
   --dot-viewing: var(--color-emerald-400);
   --dot-flat: var(--color-emerald-600);
-}
-
-@media (prefers-color-scheme: dark) {
-  .dot-field {
-    --dot-application: var(--color-slate-700);
-    --dot-viewing: var(--color-emerald-600);
-    --dot-flat: var(--color-emerald-300);
-  }
 }
 
 /*

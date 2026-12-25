@@ -99,7 +99,7 @@ watch(
         <h2 id="search-sheet-title" class="text-xl font-semibold">Your search</h2>
         <button
           type="button"
-          class="size-9 rounded-full bg-slate-100 text-lg text-slate-700 active:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:active:bg-slate-600"
+          class="size-9 rounded-full bg-slate-100 text-lg text-slate-700 active:bg-slate-200"
           aria-label="Close"
           @click="emit('close')"
         >
@@ -118,7 +118,7 @@ watch(
               min="1"
               step="1"
               required
-              class="h-12 w-full rounded-xl bg-slate-100 pr-12 pl-4 text-lg tabular-nums outline-emerald-600 dark:bg-slate-700"
+              class="h-12 w-full rounded-xl bg-slate-100 pr-12 pl-4 text-lg tabular-nums outline-emerald-600"
             />
             <span class="absolute inset-y-0 right-4 flex items-center text-slate-500">€</span>
           </span>
@@ -135,7 +135,7 @@ watch(
                 min="1"
                 step="1"
                 required
-                class="h-12 w-full rounded-xl bg-slate-100 pr-12 pl-4 text-lg tabular-nums outline-emerald-600 dark:bg-slate-700"
+                class="h-12 w-full rounded-xl bg-slate-100 pr-12 pl-4 text-lg tabular-nums outline-emerald-600"
               />
               <span class="absolute inset-y-0 right-4 flex items-center text-slate-500">m²</span>
             </span>
@@ -149,7 +149,7 @@ watch(
               min="1"
               step="1"
               required
-              class="h-12 w-full rounded-xl bg-slate-100 px-4 text-lg tabular-nums outline-emerald-600 dark:bg-slate-700"
+              class="h-12 w-full rounded-xl bg-slate-100 px-4 text-lg tabular-nums outline-emerald-600"
             />
           </label>
         </div>
@@ -159,7 +159,7 @@ watch(
             Neighborhoods <span class="font-normal">· from your map selection</span>
           </span>
           <p
-            class="rounded-xl bg-slate-50 px-4 py-3 text-slate-700 dark:bg-slate-700/50 dark:text-slate-300"
+            class="rounded-xl bg-slate-50 px-4 py-3 text-slate-700"
             aria-labelledby="search-sheet-region"
           >
             {{ neighborhoodNames.join(", ") }}

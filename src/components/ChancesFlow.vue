@@ -147,25 +147,29 @@ watch(step, () => scroller.value?.scrollTo({ top: 0 }));
 
       <RegionMap v-else-if="step === 3" v-model="selectedNeighborhoods" question="Wo möchtest du wohnen?" />
 
-      <section v-else class="flex flex-1 flex-col gap-5 pt-6 text-center">
-        <div class="mx-auto w-3/4">
-          <BerlinMap readonly :selected="selectedNeighborhoods" />
-        </div>
-        <p class="text-slate-500">
-          Bis {{ format.format(maxPrice) }} € ab {{ format.format(minSize) }} m² in {{ regionLabel }}
-        </p>
+      <section v-else class="flex flex-1 justify-around flex-col pt-3 text-center [@media(min-height:740px)]:pt-6">
         <div>
-          <p class="text-7xl font-bold tabular-nums tracking-tight" :class="rating.number">
-            {{ formatOneDecimal.format(perDay) }}
+          <div class="mx-auto w-1/2 [@media(max-height:680px)]:w-2/5 [@media(min-height:740px)]:w-3/4">
+            <BerlinMap readonly :selected="selectedNeighborhoods" />
+          </div>
+          <p class="text-slate-500">
+              Bis {{ format.format(maxPrice) }} € ab {{ format.format(minSize) }} m² in {{ regionLabel }}
           </p>
-          <p class="mt-1 text-xl font-medium">passende Wohnungen pro Tag</p>
-          <p class="mt-1 text-slate-500">etwa {{ format.format(perWeek) }} pro Woche</p>
         </div>
-        <div class="mt-auto mb-3 flex items-center gap-4 rounded-2xl p-4 text-left" :class="rating.card">
-          <span class="text-4xl" aria-hidden="true">{{ rating.emoji }}</span>
-          <div>
-            <p class="font-semibold">{{ rating.title }}</p>
-            <p class="text-sm">{{ rating.text }}</p>
+        <div>
+          <div class="mb-3">
+            <p class="text-5xl font-bold tabular-nums tracking-tight [@media(max-height:680px)]:text-4xl [@media(min-height:740px)]:text-7xl" :class="rating.number">
+              {{ formatOneDecimal.format(perDay) }}
+            </p>
+            <p class="mt-1 text-lg font-medium [@media(min-height:740px)]:text-xl">passende Wohnungen pro Tag</p>
+            <p class="mt-1 text-slate-500">etwa {{ format.format(perWeek) }} pro Woche</p>
+          </div>
+          <div class="mb-3 flex items-center gap-4 rounded-2xl p-3 text-left" :class="rating.card">
+            <span class="text-4xl" aria-hidden="true">{{ rating.emoji }}</span>
+            <div>
+              <p class="font-semibold">{{ rating.title }}</p>
+              <p class="text-sm">{{ rating.text }}</p>
+            </div>
           </div>
         </div>
       </section>

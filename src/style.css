@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* No double-tap zoom: quick taps on the steppers and inputs would zoom the page instead. */
+html {
+  touch-action: manipulation;
+}

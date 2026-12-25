@@ -11,12 +11,12 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
 </script>
 
 <template>
-  <figure class="dot-field flex flex-col gap-5">
-    <div class="grid grid-cols-10 justify-items-center gap-y-4" aria-hidden="true">
+  <figure class="dot-field flex flex-col gap-4">
+    <div class="grid grid-cols-10 justify-items-center gap-y-3 [@media(max-height:600px)]:gap-y-2" aria-hidden="true">
       <span
         v-for="(_, index) in DOT_COUNT"
         :key="index"
-        class="dot size-3 rounded-full"
+        class="dot size-2.5 rounded-full"
         :class="`dot-${dotKind(index)}`"
         :style="{ '--index': index }"
       />

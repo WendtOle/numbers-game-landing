@@ -17,13 +17,13 @@ const flowOpen = ref(false);
     <div class="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 py-6 [@media(min-height:740px)]:gap-8 [@media(min-height:740px)]:py-8">
       <header class="flex flex-col gap-3">
         <p class="text-sm font-semibold tracking-widest text-emerald-700 uppercase">
-          Mieten in Berlin
+          Wohnungssuche in Berlin
         </p>
-        <h1 class="text-5xl leading-none font-black tracking-tight [@media(min-height:740px)]:text-6xl">
+        <h1 class="text-4xl leading-none font-black tracking-tight [@media(min-height:680px)]:text-5xl [@media(min-height:740px)]:text-6xl">
           It's a numbers game.
         </h1>
-        <p class="text-lg text-slate-600">
-          Bewirb dich oft genug – erst kommt die Besichtigung, dann die Wohnung.
+        <p class="text-slate-600 [@media(min-height:740px)]:text-lg">
+          Aus vielen Bewerbungen werden ein paar Besichtigungen – und aus einer davon deine Wohnung. Finde heraus, wie viele passende Angebote täglich reinkommen.
         </p>
       </header>
 

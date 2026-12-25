@@ -38,7 +38,7 @@ const isValid = computed(() => [price.value, size.value, rooms.value].every((val
 
 const shareText = computed(() =>
   [
-    "Wohnungssuche in Berlin",
+    "Hi! Hier ist mein Suchauftrag für die Wohnungssuche in Berlin:",
     "",
     `Max. Miete: ${format.format(price.value)} €`,
     `Min. Größe: ${format.format(size.value)} m²`,
@@ -95,8 +95,8 @@ watch(
 <template>
   <BottomSheet :open="open" labelledby="search-sheet-title" @close="emit('close')">
     <div class="px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <div class="mb-5 flex items-center justify-between">
-        <h2 id="search-sheet-title" class="text-xl font-semibold">Deine Suche</h2>
+      <div class="mb-2 flex items-center justify-between">
+        <h2 id="search-sheet-title" class="text-xl font-semibold">Suchauftrag</h2>
         <button
           type="button"
           class="size-9 rounded-full bg-slate-100 text-lg text-slate-700 active:bg-slate-200"
@@ -106,6 +106,9 @@ watch(
           ×
         </button>
       </div>
+      <p class="mb-5 text-slate-600">
+        Prüfe deine Angaben und sende den Suchauftrag ab – dann kann die eigentliche Suche starten.
+      </p>
 
       <form class="flex flex-col gap-4" @submit.prevent="share">
         <label class="flex flex-col gap-1.5">
@@ -171,7 +174,7 @@ watch(
           class="mt-2 h-14 rounded-2xl bg-emerald-600 text-lg font-semibold text-white active:bg-emerald-700 disabled:opacity-40"
           :disabled="!isValid"
         >
-          Teilen
+          Suchauftrag senden
         </button>
         <p class="min-h-5 text-center text-sm text-slate-500" role="status">{{ status }}</p>
       </form>

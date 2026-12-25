@@ -195,7 +195,7 @@ watch(step, () => scroller.value?.scrollTo({ top: 0 }));
         class="h-14 flex-[2] rounded-2xl bg-emerald-600 text-lg font-semibold text-white active:bg-emerald-700"
         @click="sheetOpen = true"
       >
-        Suche teilen
+        Suchauftrag erstellen
       </button>
     </footer>
 

@@ -12,6 +12,11 @@ const ROOMS_FROM_SIZE = [
   { size: 45, rooms: 2 },
 ];
 
+// From this many neighborhoods on, the sheet shows only the first few until expanded;
+// the shared text always lists all of them.
+const SHORTEN_FROM = 8;
+const SHORT_COUNT = 5;
+
 const props = defineProps<{
   open: boolean;
   maxPrice: number;
@@ -25,6 +30,7 @@ const price = ref(0);
 const size = ref(0);
 const rooms = ref(0);
 const status = ref("");
+const showAllNeighborhoods = ref(false);
 
 const format = new Intl.NumberFormat("de-DE");
 
@@ -33,6 +39,14 @@ function roomsFor(squareMeters: number): number {
 }
 
 const neighborhoodNames = computed(() => [...props.neighborhoods].sort((a, b) => a.localeCompare(b, "de")));
+
+const shownNeighborhoods = computed(() =>
+  showAllNeighborhoods.value || neighborhoodNames.value.length < SHORTEN_FROM
+    ? neighborhoodNames.value
+    : neighborhoodNames.value.slice(0, SHORT_COUNT),
+);
+
+const hiddenCount = computed(() => neighborhoodNames.value.length - shownNeighborhoods.value.length);
 
 const isValid = computed(() => [price.value, size.value, rooms.value].every((value) => Number.isFinite(value) && value > 0));
 
@@ -83,6 +97,11 @@ watch(
   },
   { immediate: true },
 );
+
+// A new map selection starts shortened again.
+watch(neighborhoodNames, () => {
+  showAllNeighborhoods.value = false;
+});
 
 watch(
   () => props.open,
@@ -165,7 +184,17 @@ watch(
             class="rounded-xl bg-slate-50 px-4 py-3 text-slate-700"
             aria-labelledby="search-sheet-region"
           >
-            {{ neighborhoodNames.join(", ") }}
+            {{ shownNeighborhoods.join(", ") }}
+            <template v-if="hiddenCount > 0">
+              und
+              <button
+                type="button"
+                class="font-medium text-emerald-700 underline underline-offset-2"
+                @click="showAllNeighborhoods = true"
+              >
+                {{ hiddenCount }} weitere
+              </button>
+            </template>
           </p>
         </div>
 

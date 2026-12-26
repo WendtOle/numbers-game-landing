@@ -9,6 +9,7 @@ import {
   sizeRange,
 } from "../flats.ts";
 import BerlinMap from "./BerlinMap.vue";
+import HelpTooltip from "./HelpTooltip.vue";
 import RegionMap from "./RegionMap.vue";
 import SearchSheet from "./SearchSheet.vue";
 import StepSlider from "./StepSlider.vue";
@@ -101,6 +102,12 @@ function nearest(values: number[], target: number): number {
 const sheetOpen = ref(false);
 const scroller = useTemplateRef("scroller");
 
+const disclaimer = "\
+Diese Hochrechnungen basieren auf vergangenen Wohnungssuchen und spiegeln nicht den gesamten Berliner Wohnungsmarkt wieder. \
+Es wurden ausschließlich die Wohnungen der \"WBM\", \"HOWOGE\", \"GEWOBAG\" und \"STADT UND LAND\" betrachtet. \
+Es handelt sich bei diesen Daten somit um Schätzungen und Durchschnittswerte, welche keinen Anspruch auf Vollständigkeit haben.\
+"
+
 // Steps can be taller than the screen, so start every step at the top.
 watch(step, () => scroller.value?.scrollTo({ top: 0 }));
 </script>
@@ -157,11 +164,17 @@ watch(step, () => scroller.value?.scrollTo({ top: 0 }));
           </p>
         </div>
         <div>
-          <div class="mb-3">
+          <div class="mb-3 relative">
+            <HelpTooltip 
+              class="absolute top-0 right-8" 
+              :text="disclaimer" 
+            />
             <p class="text-5xl font-bold tabular-nums tracking-tight [@media(max-height:680px)]:text-4xl [@media(min-height:740px)]:text-7xl" :class="rating.number">
               {{ formatOneDecimal.format(perDay) }}
             </p>
-            <p class="mt-1 text-lg font-medium [@media(min-height:740px)]:text-xl">passende Wohnungen pro Tag</p>
+            <p class="relative mt-1 text-lg font-medium [@media(min-height:740px)]:text-xl">
+              passende Wohnungen pro Tag
+            </p>
             <p class="mt-1 text-slate-500">etwa {{ format.format(perWeek) }} pro Woche</p>
           </div>
           <div class="mb-3 flex items-center gap-4 rounded-2xl p-3 text-left" :class="rating.card">

@@ -38,7 +38,9 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
 }
 
 /*
-  The dots appear one after another, then the viewings light up, then the flat.
+  The dots fade in one after another, then the viewings light up, then the flat.
+  The flat's dot itself only animates once: animating it endlessly makes Safari jitter.
+  Its pulsing ring is a separate pseudo-element, so the dot stays still.
   The later animations fill forwards only: filling backwards would override the entrance.
   --index staggers only the entrance; an inline animation-delay would delay every animation.
 */
@@ -56,14 +58,23 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
 .dot-flat {
   animation:
     dot-appear 400ms ease-out calc(var(--index) * 12ms) both,
-    dot-flat 600ms ease-out 1700ms forwards,
-    dot-glow 2400ms ease-in-out 2300ms infinite;
+    dot-flat 600ms ease-out 1700ms forwards;
+  position: relative;
+}
+
+.dot-flat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--dot-flat);
+  opacity: 0;
+  animation: dot-pulse 2400ms ease-out 2300ms infinite;
 }
 
 @keyframes dot-appear {
   from {
     opacity: 0;
-    transform: scale(0.4);
   }
 }
 
@@ -80,24 +91,22 @@ function dotKind(index: number): "flat" | "viewing" | "application" {
   }
 }
 
-@keyframes dot-glow {
-  from,
-  to {
-    background: var(--dot-flat);
-    transform: scale(1.6);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--dot-flat) 50%, transparent);
+@keyframes dot-pulse {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
   }
-  50% {
-    background: var(--dot-flat);
-    transform: scale(1.6);
-    box-shadow: 0 0 0 8px transparent;
+  to {
+    opacity: 0;
+    transform: scale(2);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dot,
   .dot-viewing,
-  .dot-flat {
+  .dot-flat,
+  .dot-flat::after {
     animation: none;
   }
   .dot-viewing {

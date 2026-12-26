@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, useTemplateRef } from "vue";
 import rawMap from "../map.json";
 import type { MapData } from "../types.ts";
 
@@ -11,6 +11,8 @@ const FOCUS_FILL = 0.9;
 // Label sizes in map units; the map is about 360px wide on a phone, so 34 is roughly 12px.
 const LABEL_SIZE = 34;
 const DISTRICT_LABEL_SIZE = 28;
+// A pointer has to move this many px before a tap turns into dragging the map.
+const DRAG_THRESHOLD = 8;
 
 const props = defineProps<{
   selected: Set<string>;
@@ -35,12 +37,72 @@ const view = computed(() => {
   return { scale, x: map.width / 2 - (scale * (x0 + x1)) / 2, y: map.height / 2 - (scale * (y0 + y1)) / 2 };
 });
 
+// How far the map is dragged, in map units.
+const pan = ref({ x: 0, y: 0 });
+const panning = ref(false);
+const svg = useTemplateRef("svg");
+let drag: { pointerId: number; startX: number; startY: number; unitsPerPx: number } | undefined;
+// The click that ends a drag must not toggle the neighborhood it was released over.
+let swallowClick = false;
+
 const zoomStyle = computed(
-  () => `transform: translate(${view.value.x}px, ${view.value.y}px) scale(${view.value.scale})`,
+  () =>
+    `transform: translate(${view.value.x + pan.value.x}px, ${view.value.y + pan.value.y}px) scale(${view.value.scale})`,
 );
 
 function labelStyle([x = 0, y = 0]: number[]): string {
-  return `transform: translate(${view.value.x + x * view.value.scale}px, ${view.value.y + y * view.value.scale}px)`;
+  const { scale } = view.value;
+  return `transform: translate(${view.value.x + pan.value.x + x * scale}px, ${view.value.y + pan.value.y + y * scale}px)`;
+}
+
+// Dragging only works inside a district; Berlin as a whole already fits the map.
+function onPointerDown(event: PointerEvent): void {
+  if (props.readonly || !focused.value || drag || !svg.value) return;
+  swallowClick = false;
+  drag = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    unitsPerPx: map.width / svg.value.getBoundingClientRect().width,
+  };
+}
+
+function onPointerMove(event: PointerEvent): void {
+  if (event.pointerId !== drag?.pointerId) return;
+  const dx = event.clientX - drag.startX;
+  const dy = event.clientY - drag.startY;
+  if (!panning.value) {
+    if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+    panning.value = true;
+    svg.value?.setPointerCapture(event.pointerId);
+  }
+  pan.value = { x: dx * drag.unitsPerPx, y: dy * drag.unitsPerPx };
+}
+
+// On release, the district in the middle of the map gets the focus, or the map slides back.
+function onPointerUp(event: PointerEvent): void {
+  if (event.pointerId !== drag?.pointerId) return;
+  drag = undefined;
+  if (!panning.value) return;
+  panning.value = false;
+  swallowClick = true;
+  const district = districtAtCenter();
+  pan.value = { x: 0, y: 0 };
+  if (district && district !== focused.value) emit("focus", district.name);
+}
+
+function onClickCapture(event: MouseEvent): void {
+  if (!swallowClick) return;
+  swallowClick = false;
+  event.stopPropagation();
+}
+
+function districtAtCenter(): MapData["districts"][number] | undefined {
+  const { scale, x, y } = view.value;
+  const center = new DOMPoint((map.width / 2 - x - pan.value.x) / scale, (map.height / 2 - y - pan.value.y) / scale);
+  return map.districts.find((district) =>
+    svg.value?.querySelector<SVGPathElement>(`[data-district="${CSS.escape(district.name)}"]`)?.isPointInFill(center),
+  );
 }
 
 // "Friedrichshain-Kreuzberg" -> ["Friedrichshain-", "Kreuzberg"], so long names fit small districts.
@@ -65,15 +127,27 @@ const ariaLabel = computed(() => {
 </script>
 
 <template>
+  <!-- Inside a district the map takes all touch gestures, so dragging it doesn't scroll the page. -->
   <svg
+    ref="svg"
     :viewBox="`0 0 ${map.width} ${map.height}`"
-    class="w-full touch-manipulation overflow-hidden rounded-2xl bg-slate-50 select-none"
-    :class="readonly ? 'pointer-events-none' : ''"
+    class="w-full overflow-hidden rounded-2xl bg-slate-50 select-none"
+    :class="[readonly ? 'pointer-events-none' : '', focused ? 'cursor-grab touch-none' : 'touch-manipulation']"
     :role="readonly ? 'img' : 'group'"
     :aria-label="ariaLabel"
+    @pointerdown="onPointerDown"
+    @pointermove="onPointerMove"
+    @pointerup="onPointerUp"
+    @pointercancel="onPointerUp"
+    @click.capture="onClickCapture"
   >
     <!-- Only the inside of a shape reacts to taps, so outlines drawn on top don't steal them. -->
-    <g class="origin-top-left transition-transform duration-700 ease-in-out motion-reduce:transition-none" :style="zoomStyle">
+    <!-- While dragging, the map follows the finger directly instead of easing after it. -->
+    <g
+      class="origin-top-left"
+      :class="panning ? 'transition-none' : 'transition-transform duration-700 ease-in-out motion-reduce:transition-none'"
+      :style="zoomStyle"
+    >
       <g
         v-for="district in map.districts"
         :key="district.name"
@@ -101,6 +175,7 @@ const ariaLabel = computed(() => {
         <!-- District outline on top; tapping it focuses the district. -->
         <path
           :d="district.path"
+          :data-district="district.name"
           vector-effect="non-scaling-stroke"
           class="fill-transparent stroke-slate-500 stroke-2 [pointer-events:fill]"
           :class="readonly || focused === district ? 'pointer-events-none' : 'cursor-pointer outline-none'"
